@@ -1,0 +1,327 @@
+/* Reset & Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple-100: hsl(254, 88%, 90%);
+  --purple-500: hsl(256, 67%, 59%);
+  --yellow-100: hsl(31, 66%, 93%);
+  --yellow-500: hsl(39, 100%, 71%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 7%);
+}
+
+body {
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  background-color: #f2f2f2;
+  font-family: "DM Sans", sans-serif;
+  font-size: 18px;
+  line-height: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Typography Styles (BEM) */
+h1,
+h2,
+h3 {
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.bento-grid__title--xlg {
+  font-size: 4rem;
+  font-weight: 500;
+}
+
+.bento-grid__title--lg {
+  font-size: 2.75rem;
+  font-weight: 500;
+}
+
+.bento-grid__title--med {
+  font-size: 2.35rem;
+  font-weight: 500;
+}
+
+.bento-grid__text--sm {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.bento-grid__text--xlg {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 4rem;
+  font-weight: 500;
+}
+
+/* Color Utility Classes */
+.bento-grid__item--bg-yellow-100 {
+  background-color: var(--yellow-100);
+}
+.bento-grid__item--bg-yellow-500 {
+  background-color: var(--yellow-500);
+}
+.bento-grid__item--bg-purple-100 {
+  background-color: var(--purple-100);
+}
+.bento-grid__item--bg-white {
+  background-color: var(--white);
+}
+.bento-grid__item--bg-purple-500 {
+  background-color: var(--purple-500);
+  color: var(--white);
+}
+
+/* Bento Grid Layout [Mobile Base Styles - Under 768px] */
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 1rem;
+}
+
+.bento-grid__item {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Individual Items Styling & Ordering [Mobile First] */
+.bento-grid__item--hero {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.bento-grid__item--multiple-platforms {
+  order: 2;
+  position: relative;
+  padding: 1rem 2rem;
+  text-align: left;
+}
+
+.bento-grid__item--consistent-schedule {
+  order: 3;
+  position: relative;
+  padding: 1rem 1.75rem;
+  text-align: left;
+}
+
+.bento-grid__item--schedule {
+  order: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding: 2.75rem 1rem 2.5rem 1rem;
+}
+
+.bento-grid__item--grow-followers {
+  order: 5;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 4rem;
+}
+
+.bento-grid__item--audience-growth {
+  order: 6;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.bento-grid__item--create-post {
+  order: 7;
+  padding: 2rem;
+  text-align: left;
+}
+
+.bento-grid__item--ai-content {
+  order: 8;
+  padding: 1.75rem 2.25rem;
+  text-align: left;
+}
+
+/* Elements Inside Items */
+.bento-grid__item--hero .bento-grid__emphasis {
+  color: var(--yellow-500);
+}
+
+.bento-grid__item--hero .bento-grid__image--stars {
+  width: 250px;
+  margin: 1rem 0 0.5rem;
+}
+
+.bento-grid__image--absolute-platforms {
+  position: absolute;
+}
+
+.bento-grid__item--consistent-schedule .bento-grid__title {
+  margin-bottom: 1rem;
+}
+
+.bento-grid__image--absolute-schedule {
+  position: static;
+  height: auto;
+  margin: 1rem 0;
+}
+
+.bento-grid__item--schedule .bento-grid__title--lg {
+  font-size: 2.25rem;
+}
+
+.bento-grid__item--audience-growth .bento-grid__image {
+  margin-top: 1.5rem;
+}
+
+.bento-grid__item--create-post .bento-grid__title--lg {
+  font-size: 2.5rem;
+}
+
+.bento-grid__item--create-post .bento-grid__image {
+  width: 250px;
+  margin-top: 1rem;
+}
+
+.bento-grid__item--create-post .bento-grid__highlight {
+  color: var(--purple-500);
+}
+
+.bento-grid__item--ai-content .bento-grid__title {
+  margin-bottom: 2rem;
+}
+
+.bento-grid__item--multiple-platforms .bento-grid__title {
+  margin-top: 6rem;
+}
+
+/* Responsive Media Queries */
+@media (min-width: 541px) and (max-width: 767px) {
+  .bento-grid__item--multiple-platforms .bento-grid__title {
+    margin-top: 10rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bento-grid__item {
+    grid-row: span 2;
+    grid-column: span 2;
+    text-align: initial;
+  }
+
+  .bento-grid__item--create-post {
+    padding: 6rem 2rem 0 2.5rem;
+  }
+
+  .bento-grid__item--create-post .bento-grid__title--lg {
+    font-size: 2.75rem;
+  }
+
+  .bento-grid__item--create-post .bento-grid__image {
+    width: auto;
+  }
+
+  .bento-grid__item--schedule {
+    padding: 2.7rem 2rem 2.5rem 2rem;
+  }
+
+  .bento-grid__item--schedule .bento-grid__title--lg {
+    font-size: 2.75rem;
+  }
+
+  .bento-grid__image--absolute-schedule {
+    position: absolute;
+    top: 150px;
+    height: 410px;
+    object-fit: cover;
+    object-position: left;
+    margin: 0;
+  }
+
+  .bento-grid__item--multiple-platforms .bento-grid__title {
+    margin-top: 6rem;
+  }
+
+  .bento-grid__item--grow-followers {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .bento-grid {
+    grid-template-rows: repeat(10, 75px);
+  }
+
+  .bento-grid__item--create-post {
+    grid-row: 1 / span 5;
+    grid-column: 1;
+  }
+
+  .bento-grid__item--hero {
+    grid-row: 1 / span 4;
+    grid-column: 2 / span 2;
+    text-align: center;
+  }
+
+  .bento-grid__item--schedule {
+    grid-row: 1 / span 7;
+    grid-column: 4;
+  }
+
+  .bento-grid__item--ai-content {
+    grid-row: 6 / span 5;
+    grid-column: 1;
+  }
+
+  .bento-grid__item--multiple-platforms {
+    grid-row: 5 / span 3;
+    grid-column: 2;
+  }
+
+  .bento-grid__item--consistent-schedule {
+    grid-row: 5 / span 3;
+    grid-column: 3;
+  }
+
+  .bento-grid__item--audience-growth {
+    grid-row: 8 / span 3;
+    grid-column: 2;
+  }
+
+  .bento-grid__item--grow-followers {
+    grid-row: 8 / span 3;
+    grid-column: 3 / span 2;
+    grid-template-columns: 1.75fr 2fr;
+  }
+}
+
+/* Attribution styling */
+.attribution {
+  padding: 1rem;
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: var(--purple-500);
+}
